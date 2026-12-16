@@ -1,4 +1,3 @@
-import OpenAI from "openai";
 import { ZIGGYZAP_SYSTEM_PROMPT } from "@/lib/ziggyzap/persona";
 import { posts } from "@/lib/data/posts";
 import { checkRateLimit, getClientIp } from "@/lib/ratelimit";
@@ -36,39 +35,38 @@ export async function POST(req: Request) {
     return new Response("Use a short question without an email address.", {status:400});
   const history = messages.map(({role,content}) => ({role,content}));
   const query = messages[messages.length - 1].content;
-  if (!process.env.OPENROUTER_API_KEY) return guide(query);
+  const key = process.env.OPENROUTER_API_KEY?.trim();
+  if (!key) return guide(query);
+  // Limit the whole request, including the response body. A provider can send
+  // a successful stream header and then stall or return no visible answer.
+  const signal = AbortSignal.any([req.signal, AbortSignal.timeout(23000)]);
   try {
-    const client = new OpenAI({apiKey:process.env.OPENROUTER_API_KEY.trim(),
-      baseURL:"https://openrouter.ai/api/v1", timeout:18000, maxRetries:0});
-    const routing = { provider: { data_collection: "deny" } };
-    const stream = await client.chat.completions.create({
-      ...routing,
-      model, max_tokens:2600, temperature:0.55, stream:true,
-      messages:[{role:"system",content:ZIGGYZAP_SYSTEM_PROMPT +
-        "\nOnly recommend articles from this catalogue. Link to the relative paths shown. Never ask for an email address, claim to have sent mail or score a quiz. Direct people to Take the quiz.\n" + catalogue}, ...history]
-    }, {signal:req.signal});
-    const chunks = stream[Symbol.asyncIterator]();
-    let first = "";
-    while (!first.trim()) {
-      const chunk = await chunks.next();
-      if (chunk.done) return guide(query);
-      first += chunk.value.choices[0]?.delta?.content ?? "";
-    }
-    const encoder = new TextEncoder();
-    const readable = new ReadableStream({
-      start(controller) { controller.enqueue(encoder.encode(first)); },
-      async pull(controller) {
-        const chunk = await chunks.next();
-        if (chunk.done) return controller.close();
-        const delta = chunk.value.choices[0]?.delta?.content;
-        if (delta) controller.enqueue(encoder.encode(delta));
-      },
-      cancel() { stream.controller.abort(); }
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST", signal, cache: "no-store",
+      headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model, max_tokens: 2600, temperature: 0.55, stream: false,
+        provider: { data_collection: "deny" },
+        ...(model === "meta/muse-ember-1.1:free" ? {reasoning:{effort:"low",exclude:true}} : {}),
+        messages: [{role:"system",content:ZIGGYZAP_SYSTEM_PROMPT +
+          "\nOnly recommend articles from this catalogue. Link to the relative paths shown. Never ask for an email address, claim to have sent mail or score a quiz. Direct people to Take the quiz.\n" + catalogue}, ...history]
+      })
     });
-    return new Response(readable, {headers:{"Content-Type":"text/plain; charset=utf-8",
+    if (!response.ok) {
+      console.warn("Ziggy provider unavailable", response.status);
+      return guide(query);
+    }
+    const result = await response.json();
+    const choice = result?.choices?.[0];
+    const answer = choice?.message?.content;
+    if (choice?.finish_reason !== "stop" || typeof answer !== "string" || !answer.trim()) {
+      console.warn("Ziggy incomplete response");
+      return guide(query);
+    }
+    return new Response(answer.trim(), {headers:{"Content-Type":"text/plain; charset=utf-8",
       "Cache-Control":"no-store","X-Ziggy-Mode":"ai"}});
-  } catch (error) {
-    console.warn("Ziggy provider unavailable", error instanceof OpenAI.APIError ? error.status : "network");
+  } catch {
+    console.warn("Ziggy provider unavailable", signal.aborted ? "cancelled or timed out" : "network or decoding");
     return guide(query);
   }
 }

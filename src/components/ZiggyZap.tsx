@@ -99,15 +99,8 @@ export function ZiggyZap({deliveryEnabled}: {deliveryEnabled:boolean}) {
       const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},
         body:JSON.stringify({messages:history.slice(-19)}),signal:controller.signal});
       if (!res.ok || !res.body) throw new Error();
-      const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
-      let reply="";
-      while (true) {
-        const {done,value}=await reader.read();
-        if(done) break;
-        reply+=value;
-        setMessages([...history,{role:"assistant",content:reply}]);
-      }
-      if(!reply.trim()) throw new Error();
+      const reply=await res.text();
+      setMessages([...history,{role:"assistant",content:reply}]);
     } catch {
       setMessages([...history,{role:"assistant",content:controller.signal.aborted ? "Reply stopped." :
         "I couldn’t finish that reply. Try again in a minute, [browse Lisa’s articles](/blog) or [contact Lisa](/contact)."}]);
@@ -143,7 +136,7 @@ export function ZiggyZap({deliveryEnabled}: {deliveryEnabled:boolean}) {
           <button className="py-2 underline" onClick={()=>{mic.current?.abort();setStatus("");setPlaying(true);}}>Take the quiz</button>}
           <Link href="/contact" onClick={close} className="py-2 underline">Contact Lisa</Link>
         </div>
-        <p role="status" className={status?"px-4 py-1 text-sm text-white":"zz-live-region"}>{status || (loading?"Ziggy is replying":"")}</p>
+        <p role="status" className={status || loading?"px-4 py-1 text-sm text-white":"zz-live-region"}>{status || (loading?"Ziggy is replying":"")}</p>
         <form className="zz-input-row" onSubmit={e=>{e.preventDefault();ask(input);}}>
           <input className="zz-input min-w-0" ref={field} aria-label="Your message" placeholder="Ask ZiggyZap…" value={input}
             onChange={e=>setInput(e.target.value)} maxLength={1500} autoComplete="off" />
