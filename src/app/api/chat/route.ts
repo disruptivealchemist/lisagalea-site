@@ -6,7 +6,7 @@ import { checkRateLimit, getClientIp } from "@/lib/ratelimit";
 const catalogue = posts.map(p => `- [${p.title}](/blog/${p.slug}) — ${p.excerpt}`).join("\n");
 const configured = process.env.OPENROUTER_MODEL?.trim();
 const model = !configured || configured === "anthropic/claude-haiku-4-5-20251001"
-  ? "anthropic/claude-haiku-4.5" : configured;
+  ? "meta/muse-ember-1.1:free" : configured;
 
 function guide(query: string) {
   const words = new Set(query.toLowerCase().match(/[a-z]{4,}/g) ?? []);
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     const routing = { provider: { data_collection: "deny" } };
     const stream = await client.chat.completions.create({
       ...routing,
-      model, max_tokens:1800, temperature:0.55, stream:true,
+      model, max_tokens:2600, temperature:0.55, stream:true,
       messages:[{role:"system",content:ZIGGYZAP_SYSTEM_PROMPT +
         "\nOnly recommend articles from this catalogue. Link to the relative paths shown. Never ask for an email address, claim to have sent mail or score a quiz. Direct people to Take the quiz.\n" + catalogue}, ...history]
     }, {signal:req.signal});

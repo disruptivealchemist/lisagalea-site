@@ -70,7 +70,7 @@ export function Footer() {
               Lisa Galea Consulting Pty Ltd
             </p>
             <p className="font-ui text-sm leading-relaxed text-brand-paper">
-              ABN: 15654048503
+              ABN 15 654 048 503
             </p>
             <a
               href="mailto:curious@lisagalea.com"

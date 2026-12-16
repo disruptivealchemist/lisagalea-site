@@ -12,7 +12,7 @@ Keep server credentials in Vercel. Use local test values in ignored files only. 
 
 | Setting | Purpose |
 | --- | --- |
-| OPENROUTER_API_KEY and OPENROUTER_MODEL | ZiggyZap. Select an available model on the configured account. If the service is unavailable the site labels its local article guide. |
+| OPENROUTER_API_KEY and OPENROUTER_MODEL | ZiggyZap. Set the public model ID as a readable variable and keep the API key secret. Empty or retired settings default to meta/muse-ember-1.1:free. Check for rate limits before events. If the service is unavailable the site labels its local article guide. |
 | RESEND_API_KEY and MAIL_DOMAIN_VERIFIED | Keep the flag unset until sender verification and a successful delivery test. Only the literal value true enables server mail. |
 | AGENTS_API_KEY | Server-side key for the private agent route. The production builder UI is disabled. |
 | NEXT_PUBLIC_SITE_URL | https://lisagalea.com |

@@ -166,7 +166,7 @@ export function ContactForm({deliveryEnabled}: {deliveryEnabled:boolean}) {
 
       <label className="flex items-start gap-3 text-sm text-ink">
         <input className="size-6 shrink-0 cursor-pointer appearance-auto accent-black" type="checkbox" name="consent" required />
-        <span>Lisa Galea can use my details to reply to this enquiry. <Link className="underline" href="/privacy">How my details are handled</Link></span>
+        <span>Lisa Galea Consulting Pty Ltd can use my details to reply to this enquiry. <Link className="underline" href="/privacy">How my details are handled</Link></span>
       </label>
       {/* Error */}
       {state.status === "error" && (

@@ -15,6 +15,7 @@ export default function Page() {
       <article className="mx-auto max-w-3xl space-y-8 font-body leading-relaxed">
         <p className="bauhaus-kicker">Lisa Galea · 16 December 2026</p>
         <h1 className="font-heading text-4xl sm:text-6xl">Website terms</h1>
+        <p>Lisa Galea Consulting Pty Ltd (ABN 15 654 048 503) operates this website.</p>
         <p className="text-xl">This site shares Lisa Galea’s writing, workshops and ideas about leadership, behavioural science and AI.</p>
         <section><h2 className="mb-2 font-heading text-2xl">Articles and AI answers</h2><p>Use the articles, quiz and ZiggyZap for general information and reflection. AI answers can contain errors. Check anything important with Lisa or an appropriately qualified professional before acting.</p></section>
         <section><h2 className="mb-2 font-heading text-2xl">Enquiries and bookings</h2><p>An enquiry or chat does not confirm a booking, fee or date. Please contact Lisa to agree on the scope and terms of an engagement.</p></section>

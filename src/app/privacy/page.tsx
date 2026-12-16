@@ -16,6 +16,7 @@ export default function Page() {
       <article className="mx-auto max-w-3xl space-y-8 font-body leading-relaxed">
         <p className="bauhaus-kicker">Lisa Galea · 16 December 2026</p>
         <h1 className="font-heading text-4xl sm:text-6xl">Privacy and data use</h1>
+        <p>Lisa Galea Consulting Pty Ltd (ABN 15 654 048 503) operates this website.</p>
         <p className="text-xl">You can read every article and take the quiz without sharing your name or email address.</p>
         <section><h2 className="mb-2 font-heading text-2xl">Contacting Lisa</h2><p>{delivery ? "The contact form sends your enquiry via Resend." : "The enquiry form prepares a draft on your device. You choose whether to send it from your email app."} When you send it, Lisa receives your name, reply address, message and any optional company, location or interest details you enter. The information is used to answer your enquiry and follow up on work you request. It does not subscribe you to marketing.</p></section>
         <section><h2 className="mb-2 font-heading text-2xl">Chatting with ZiggyZap</h2><p>ZiggyZap is an AI guide. Sending a question shares it and recent conversation history with OpenRouter and its AI model provider to generate a reply. Keep personal, client and confidential details out of chat. You can use the articles or contact Lisa directly instead. The widget keeps conversation history in the current page session. Reload the page to clear the visible chat.</p></section>
