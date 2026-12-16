@@ -11,7 +11,7 @@
 
 interface Entry {
   count: number;
-  windowStart: number;
+  expires: number;
 }
 
 const store = new Map<string, Entry>();
@@ -32,10 +32,10 @@ export function checkRateLimit(
   const now = Date.now();
   const entry = store.get(key);
 
-  if (!entry || now - entry.windowStart > windowMs) {
+  if (!entry || now >= entry.expires) {
     // New window
-    store.set(key, { count: 1, windowStart: now });
-    pruneStore(now, windowMs);
+    store.set(key, { count: 1, expires: now + windowMs });
+    pruneStore(now);
     return { allowed: true, remaining: limit - 1 };
   }
 
@@ -48,11 +48,11 @@ export function checkRateLimit(
 }
 
 /** Remove entries whose window has expired to prevent unbounded growth. */
-function pruneStore(now: number, windowMs: number): void {
+function pruneStore(now: number): void {
   // Only prune occasionally to avoid O(n) on every request
   if (store.size < 500) return;
   for (const [key, entry] of store) {
-    if (now - entry.windowStart > windowMs) {
+    if (now >= entry.expires) {
       store.delete(key);
     }
   }

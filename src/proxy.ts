@@ -12,6 +12,10 @@ import type { NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (pathname === "/agents" && process.env.NODE_ENV === "production") {
+    return new NextResponse("Not found", { status: 404 });
+  }
+
   if (pathname.startsWith("/api/agents/")) {
     const apiKey = process.env.AGENTS_API_KEY;
 
@@ -37,5 +41,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/api/agents/:path*"],
+  matcher: ["/agents", "/api/agents/:path*"],
 };

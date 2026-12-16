@@ -4,40 +4,27 @@ export const homeContent: HomeContent = {
   meta: {
     title: "Lisa Galea | Creative Leadership & Human-Centred AI",
     description:
-      "More brains. Less bollocks. All heart. Lead with curiosity and transform with clarity. Where commercial creativity meets collective intelligence.",
+      "Lisa Galea brings behavioural science, creative leadership and practical AI to the decisions founders and teams make at work. Read her essays or try ZiggyZap.",
     canonical: "/",
   },
 
   hero: {
-    kicker: "The Art and Science of Play",
+    kicker: "Lisa Galea · Creative leadership and AI",
     heading: "More brains. Less bollocks. All heart.",
-    subheadline:
-      "Lead with Curiosity. Transform with Clarity. Where Commercial Creativity Meets Collective Intelligence.",
+    subheadline: "Which decisions would you trust AI to make for your team?",
     body: [
-      "You think in systems, but feel the cracks. The pace is relentless. The pressure is high. And somewhere in the noise, clarity and creativity got buried. This space exists to change that.",
-      "I work with leaders who are navigating complexity, aware that what got them here won't get them where they're going. Together, we explore new ways of seeing, leading, and creating—integrating emotional intelligence, behavioral science, and future-thinking to unlock insight and action.",
-      "You don't need more information. You need a new way of connecting the dots.",
+      "Take the minutes, by all means. But when a room full of people goes quiet, does that mean everyone agrees?",
+      "I work with founders and leaders to untangle questions like this. We use behavioural science, a bit of play and practical experiments with AI to decide what to hand over and where we need human judgement.",
     ],
-    primaryCta: { label: "Work with me", href: "https://aimegos.com/", external: true },
-    secondaryCta: { label: "More About Me", href: "/about" },
+    primaryCta: { label: "Read the Thought Garden", href: "/blog" },
+    secondaryCta: { label: "Work with me", href: "/services" },
   },
 
-  certificationBadges: [
-    { src: "/images/certifications/cert-ogilvy.jpg", label: "Ogilvy Behavioural Economics" },
-    { src: "/images/certifications/cert-brene-brown.jpg", label: "Brené Brown Leadership Training" },
-    { src: "/images/certifications/cert-master-bsc.jpg", label: "Master Behavioural Science, Advertising" },
-    { src: "/images/certifications/cert-cannes-lions.jpg", label: "Cannes Lions Behavioural Science Branding" },
-    { src: "/images/certifications/cert-body-language.jpg", label: "Truth Plane Body Language for Business" },
-  ],
+  certificationBadges: [],
 
   socialProof: {
-    heading: "Trusted by Visionaries. Grounded in Results.",
-    stats: [
-      { number: "90%", label: "Customer Retention — over 17 yr in business" },
-      { number: "19", label: "Commercial Understanding — Industry Sectors" },
-      { number: "30", label: "Commercial Understanding — Years of experience" },
-      { number: "5", label: "Business Acumen — Successful Active Businesses" },
-    ],
+    heading: "In their words",
+    stats: [],
     testimonials: [
       {
         stars: 5,
@@ -59,63 +46,50 @@ export const homeContent: HomeContent = {
   },
 
   ziggyZap: {
-    heading: "Your Guide to Lisa's World",
-    subheading:
-      "ZiggyZap is a Bowie–Warhol–Westwood mashup with a Master's in making things click. She knows Lisa's world inside out — ask her anything, take the quiz, or get routed to exactly the right place.",
+    heading: "Meet ZiggyZap",
+    subheading: "My AI guide can point you to a story, help you choose a workshop or put your decision-making instincts to the test. Give her a go.",
     cards: [
-      {
-        number: "01",
-        heading: "Ask Anything",
-        body: "Services, pricing (she'll route you), Lisa's story, speaking enquiries — ZiggyZap knows the territory.",
-      },
-      {
-        number: "02",
-        heading: "Take the Quiz",
-        body: "15 questions. Behavioural science. No fluff. Score yourself and get your cheat sheet — straight to your inbox.",
-      },
-      {
-        number: "03",
-        heading: "Find Your Path",
-        body: "Not sure where to start? Tell ZiggyZap what you need and she'll route you straight to the right door.",
-      },
+      { number: "01", heading: "Find a read", body: "Try asking, “What’s a good article for a team that trusts AI a little too much?”" },
+      { number: "02", heading: "Take the quiz", body: "Fifteen everyday decisions. Spot the patterns behind them and see your score here, without sharing your email." },
+      { number: "03", heading: "Plan a session", body: "Bring a question like “Our team keeps putting off a tricky decision. Would an offsite help?”" },
     ],
-    buttonLabel: "Chat with ZiggyZap ⚡",
-    note: "Look for the ⚡ in the bottom-right corner of every page",
+    buttonLabel: "Chat with ZiggyZap",
+    note: "ZiggyZap is AI and can make mistakes. Please keep private details out of chat.",
   },
 
   chooseAdventure: {
     kicker: "Work with me",
     heading: "Choose Your Adventure",
-    body: "Short, high-safety experiences that create lasting behaviour change. The brave, the unconventional, the quietly brilliant. This is your playground.",
+    body: "Where would a fresh pair of eyes help most?",
     services: [
       {
         tag: "Consulting & Facilitation",
         icon: "🧭",
-        heading: "Expand Possibilities",
-        body: "Navigate the fast-paced business landscape with expert guidance on AI integration, behavioral science, commercial creativity, and diversity-first innovation.",
-        cta: { label: "Learn More", href: "/services" },
+        heading: "Get a decision moving",
+        body: "Bring the question that keeps coming back to the meeting agenda. We’ll look at who gets heard and what would change the decision.",
+        cta: { label: "Explore workshops", href: "/services#facilitation" },
         image: {
           src: "/images/consulting.jpg",
           alt: "Lisa Galea delivering a keynote — consulting and facilitation",
         },
       },
       {
-        tag: "Signature Programs",
+        tag: "Executive coaching",
         icon: "🧠",
-        heading: "Build Teams That Thrive",
-        body: "From 6-month innovation mastermind to executive coaching, our programs are designed for leaders ready to move from expert to exponential.",
-        cta: { label: "Learn More", href: "/services" },
+        heading: "Test an idea",
+        body: "Pick a leadership habit you’d like to change. Design a small experiment and decide how you’ll know if it helps.",
+        cta: { label: "Explore coaching", href: "/services#coaching" },
         image: {
           src: "/images/lisa-galea-ai-leadership.jpg",
           alt: "AI leadership training with Lisa Galea — signature programs",
         },
       },
       {
-        tag: "Live Events & Offsites Byron",
+        tag: "Team offsites",
         icon: "🌿",
-        heading: "Escape the Ordinary",
-        body: "Immersive experiences at Sanctuary in Byron Bay where strategic clarity meets creative breakthrough. Workshops, offsites, keynotes.",
-        cta: { label: "Learn More", href: "/services" },
+        heading: "Get out of the office",
+        body: "Bring the team to the Byron Bay hinterland. Make room for the conversations that get squeezed out at work.",
+        cta: { label: "Explore offsites", href: "/services#retreats" },
         image: {
           src: "/images/retreats-offsites.jpg",
           alt: "Sanctuary retreats and offsites in Byron Bay",
@@ -125,19 +99,19 @@ export const homeContent: HomeContent = {
   },
 
   authority: {
-    kicker: "AI + Creativity + Leadership for the Bold",
-    heading: "Hello, I'm Lisa",
+    kicker: "The art and science of play",
+    heading: "Hello, I’m Lisa",
     body: [
-      "Recognise patterns. Reframe perception. Redefine possibility.",
-      "AI isn't about automating boring tasks. It's about liberation—freeing humans from acting like machines, disrupting linear systems, and eliminating soul-draining work.",
-      "My approach? Blend behavioral science, emotional intelligence, and strategic curiosity to help leaders thrive in complexity. Because in this tech supercycle, curiosity is currency.",
+      "I’m the person who’ll ask why we’re holding the meeting in the first place.",
+      "Years in design and branding taught me to pay attention to the little things. The order of the questions on a form. The word that makes you hesitate. Who’s holding the whiteboard marker.",
+      "I bring that same curiosity to AI. If a tool saves us an hour, what would we love to do with it?",
     ],
   },
 
   finalCta: {
-    kicker: "Ready to Transform Your Team?",
-    heading: "Work With AImegos",
-    primaryCta: { label: "Ready to Transform Your Team? →", href: "https://aimegos.com" },
-    secondaryCta: { label: "Let's Have a Conversation", href: "/contact" },
+    kicker: "AI literacy and implementation with AiMegos",
+    heading: "Ready to try AI with your team?",
+    primaryCta: { label: "Explore AiMegos", href: "https://aimegos.com" },
+    secondaryCta: { label: "Talk to Lisa", href: "/contact" },
   },
 };

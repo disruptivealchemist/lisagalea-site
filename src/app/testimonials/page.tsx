@@ -8,7 +8,7 @@ import type { Testimonial } from "@/lib/data/testimonials";
 export const metadata: Metadata = {
   title: "Testimonials",
   description:
-    "Kind words from coaching clients, keynote audiences, retreat participants, and executive teams who\u2019ve worked with Lisa Galea.",
+    "Read what clients and workshop participants say about working with Lisa Galea on branding, coaching and facilitation.",
   alternates: { canonical: "/testimonials" },
 };
 
@@ -38,7 +38,7 @@ export default function Testimonials() {
   return (
     <>
       <Nav />
-      <main className="overflow-hidden bg-brand-paper">
+      <main id="main-content" tabIndex={-1} className="overflow-hidden bg-brand-paper">
         {/* ── HERO ──────────────────────────────────────────────────────────── */}
         <section className="relative pt-32 pb-20 overflow-hidden border-b-2 border-brand-black">
           <div className="architectural-grid" />
@@ -51,25 +51,9 @@ export default function Testimonials() {
               What People Are Saying
             </h1>
             <p className="font-ui text-[11px] uppercase tracking-[0.24em] text-gold max-w-2xl">
-              From boardrooms to Byron Bay hinterland retreat rooms.
+              Selected feedback on branding, coaching, speaking and community work. Some comments are edited for length and clarity.
             </p>
             </div>
-          </div>
-        </section>
-
-        {/* ── PULL QUOTE ────────────────────────────────────────────────────── */}
-        <section className="bg-gold py-16">
-          <div className="max-w-4xl mx-auto px-6 text-center bauhaus-panel p-8 sm:p-10">
-            <blockquote>
-              <p className="font-display text-2xl sm:text-3xl text-ink leading-snug italic">
-                &ldquo;Most describe it as the leadership reset I didn&apos;t know I needed.&rdquo;
-              </p>
-              <footer className="mt-6">
-                <p className="font-ui text-xs tracking-ui uppercase text-ink/60">
-                  Marcus Tan &mdash; CEO, Technology Company, Brisbane
-                </p>
-              </footer>
-            </blockquote>
           </div>
         </section>
 
@@ -86,9 +70,6 @@ export default function Testimonials() {
                 <div className="grid gap-6 sm:grid-cols-2">
                   {items.map((t) => (
                     <blockquote key={`${t.name}-${t.category}`} className="bauhaus-card p-8">
-                      <p className="font-ui text-xs tracking-ui uppercase text-gold mb-5">
-                        {"★".repeat(t.stars ?? 5)}
-                      </p>
                       <p className="font-body text-post-mobile text-ink/80 leading-relaxed mb-6 italic">
                         &ldquo;{t.quote}&rdquo;
                       </p>
@@ -111,11 +92,11 @@ export default function Testimonials() {
               Ready to Write Your Own Story?
             </h2>
             <p className="font-body text-post-mobile text-canvas/70 leading-relaxed mb-10">
-              Book a clarity call and let\u2019s explore what\u2019s possible for you and your team.
+              Tell me a little about the work you have in mind.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link href="/contact" className="btn btn-ghost">
-                Book a Clarity Call
+                Contact Lisa
               </Link>
               <Link
                 href="/services"

@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 };
 
 export default function About() {
-  const { hero, intro, values, timeline, catalystMoment, education, clients, faq, cta } = content;
+  const { hero, intro, values, timeline, catalystMoment, faq, cta } = content;
   return (
     <>
       <Nav />
-      <main className="overflow-hidden bg-brand-paper">
+      <main id="main-content" tabIndex={-1} className="overflow-hidden bg-brand-paper">
         {/* ── HERO ──────────────────────────────────────────────────────────── */}
         <section className="relative min-h-[70vh] flex items-end overflow-hidden pt-20 border-b-2 border-brand-black">
           <div className="architectural-grid" />
@@ -50,26 +50,11 @@ export default function About() {
           <div className="max-w-6xl mx-auto px-6 grid gap-16 sm:grid-cols-2 sm:items-start">
             <div className="bauhaus-panel p-8 sm:p-10">
               <h2 className="font-heading text-2xl sm:text-3xl text-ink leading-tight mb-6">
-                I&apos;ve never coloured inside the lines —{" "}
-                <span className="text-gold">not in life</span>, not in business,
-                and definitely not in my career.
+                {intro.heading}
               </h2>
-              <p className="font-body text-post-mobile sm:text-post-desktop text-ink/80 leading-relaxed mb-4">
-                I believe in <strong>rebellion with a cause.</strong> In questioning outdated systems.
-                In challenging the way things have always been done.
-              </p>
-              <p className="font-body text-post-mobile sm:text-post-desktop text-ink/80 leading-relaxed mb-4">
-                I&apos;ve spent my life <strong>bending, breaking and blending</strong> ideas
-                to activate alchemy — from <strong>science to design to AI</strong>, serving{" "}
-                <strong>global brands to start-ups</strong> while{" "}
-                <strong>building a family</strong> and{" "}
-                <strong>five successful active businesses.</strong>
-              </p>
-              <p className="font-body text-post-mobile sm:text-post-desktop text-ink/80 leading-relaxed mb-8">
-                Every shift, every leap, every rabbit hole I&apos;ve gone down has led
-                to one simple truth: <strong>The future belongs to the curious.</strong> And
-                right now? We&apos;re in a tech supercycle and the biggest shift of our time.
-              </p>
+              {intro.body.map((paragraph) => (
+                <p key={paragraph} className="font-body text-post-mobile sm:text-post-desktop text-ink/80 leading-relaxed mb-6">{paragraph}</p>
+              ))}
               <Link href={intro.cta.href} className="btn btn-filled">
                 {intro.cta.label}
               </Link>
@@ -153,18 +138,9 @@ export default function About() {
               <h2 className="font-heading text-3xl sm:text-4xl text-canvas leading-tight mb-6">
                 {catalystMoment.heading}
               </h2>
-              <p className="font-body text-post-mobile text-canvas/70 leading-relaxed mb-4">
-                A few years ago, I watched <strong className="text-canvas">AI organise an inbox</strong> —
-                something my brain has never quite mastered. It was a tiny moment, but it hit like a lightning bolt.
-              </p>
-              <p className="font-body text-post-mobile text-canvas/70 leading-relaxed mb-4">
-                I went all in — testing, breaking, rebuilding — because I saw AI wasn&apos;t about replacing humans.
-                It was about freeing us from the linear systems and repetitive processes that no longer serve us.
-              </p>
-              <p className="font-body text-post-mobile text-canvas/70 leading-relaxed mb-10">
-                I saw <strong className="text-gold">a world of possibilities</strong>. This was a game-changer —
-                finally we could find new ways to thrive collectively in the future of work.
-              </p>
+              {catalystMoment.body.map((paragraph) => (
+                <p key={paragraph} className="font-body text-post-mobile text-canvas/85 leading-relaxed mb-6">{paragraph}</p>
+              ))}
               <Link href={catalystMoment.cta.href} className="btn btn-ghost">
                 {catalystMoment.cta.label}
               </Link>
@@ -179,50 +155,6 @@ export default function About() {
                 sizes="(min-width: 601px) 50vw, 100vw"
               />
             </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── EDUCATION ─────────────────────────────────────────────────────── */}
-        <section className="bg-grey-light py-24">
-          <div className="max-w-6xl mx-auto px-6">
-            <p className="font-ui text-sm tracking-ui uppercase text-gold mb-4">{education.label}</p>
-            <h2 className="font-heading text-3xl sm:text-4xl text-ink mb-4 leading-tight">
-              {education.heading}
-            </h2>
-            <p className="font-body text-post-mobile sm:text-post-desktop text-ink/70 mb-12 max-w-xl leading-relaxed">
-              {education.description}
-            </p>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" role="list">
-              {education.items.map((cert) => (
-                <li key={cert} className="bauhaus-card flex items-start gap-3 px-5 py-4">
-                  <span className="mt-0.5 shrink-0 w-2 h-2 rounded-full bg-gold" aria-hidden="true" />
-                  <span className="font-body text-sm text-ink leading-relaxed">{cert}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ── CLIENTS ───────────────────────────────────────────────────────── */}
-        <section className="bg-canvas py-24">
-          <div className="max-w-6xl mx-auto px-6">
-            <p className="font-ui text-sm tracking-ui uppercase text-gold mb-4">{clients.label}</p>
-            <h2 className="font-heading text-3xl sm:text-4xl text-ink mb-4 leading-tight">
-              {clients.heading}
-            </h2>
-            <p className="font-body text-post-mobile sm:text-post-desktop text-ink/70 mb-12 max-w-xl leading-relaxed">
-              {clients.description}
-            </p>
-            <ul className="flex flex-wrap items-center gap-8" role="list">
-              {clients.items.map((c) => (
-                <li key={c.name} className="bauhaus-card relative h-16 w-32 p-3 grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition-all duration-300">
-                  <Image src={c.logo} alt={c.name} fill className="object-contain" sizes="112px" />
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10">
-              <Link href="/testimonials" className="btn">Read Testimonials</Link>
             </div>
           </div>
         </section>

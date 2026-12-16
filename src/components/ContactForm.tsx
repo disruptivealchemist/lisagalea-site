@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import Link from "next/link";
+import { useActionState, useState } from "react";
 import { submitContact, type ContactFormState } from "@/app/contact/actions";
 
 const interests = [
@@ -11,12 +12,22 @@ const interests = [
 
 const initialState: ContactFormState = { status: "idle" };
 
-export function ContactForm() {
+export function ContactForm({deliveryEnabled}: {deliveryEnabled:boolean}) {
+  const [draft,setDraft]=useState("");
+  function compose(e:React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form=new FormData(e.currentTarget);
+    const value=(key:string)=>String(form.get(key)??"").trim();
+    const body=[value("message"),"",[value("name"),value("lastName")].join(" ").trim(),
+      value("email"),value("company"),value("timezone"),value("interest")].join("\n").trim();
+    setDraft(body);
+    if (body.length<1200) window.location.href="mailto:curious@lisagalea.com?subject=Website%20enquiry&body="+encodeURIComponent(body);
+  }
   const [state, action, pending] = useActionState(submitContact, initialState);
 
   if (state.status === "success") {
     return (
-      <div className="bauhaus-panel bg-gold p-10 text-center">
+      <div role="status" className="bauhaus-panel bg-gold p-10 text-center">
         <p className="font-heading text-2xl text-ink mb-3">Message received.</p>
         <p className="font-body text-sm text-ink/70">
           Lisa will be in touch soon. In the meantime, feel free to connect on{" "}
@@ -35,7 +46,8 @@ export function ContactForm() {
   }
 
   return (
-    <form action={action} noValidate className="space-y-6">
+    <form method="post" action={deliveryEnabled?action:undefined} onSubmit={deliveryEnabled?undefined:compose} className="space-y-6">
+      {!deliveryEnabled && <p className="text-sm text-ink">Prepare your enquiry here, then send it from your email app. You can also email <a className="underline" href="mailto:curious@lisagalea.com">curious@lisagalea.com</a> directly.</p>}
       {/* Name */}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -127,9 +139,9 @@ export function ContactForm() {
                 type="radio"
                 name="interest"
                 value={interest.value}
-                className="sr-only"
+                className="peer sr-only"
               />
-              <span className="px-4 py-2 rounded-pill border-2 border-ink/20 font-ui text-xs tracking-ui uppercase text-ink/60 group-has-[:checked]:border-gold group-has-[:checked]:text-ink group-has-[:checked]:bg-gold transition-colors duration-200 cursor-pointer">
+              <span className="peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 px-4 py-2 rounded-pill border-2 border-ink/20 font-ui text-xs tracking-ui uppercase text-ink/60 group-has-[:checked]:border-gold group-has-[:checked]:text-ink group-has-[:checked]:bg-gold transition-colors duration-200 cursor-pointer">
                 {interest.label}
               </span>
             </label>
@@ -146,12 +158,16 @@ export function ContactForm() {
           id="message"
           name="message"
           required
-          rows={5}
+          maxLength={5000} rows={5}
           className="field"
           placeholder="Tell me what you're working on or what you need..."
         />
       </div>
 
+      <label className="flex items-start gap-3 text-sm text-ink">
+        <input className="size-6 shrink-0 cursor-pointer appearance-auto accent-black" type="checkbox" name="consent" required />
+        <span>Lisa Galea can use my details to reply to this enquiry. <Link className="underline" href="/privacy">How my details are handled</Link></span>
+      </label>
       {/* Error */}
       {state.status === "error" && (
         <p role="alert" className="font-body text-sm text-red-600">
@@ -164,8 +180,10 @@ export function ContactForm() {
         disabled={pending}
         className="btn btn-filled disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {pending ? "Sending…" : "Send Message"}
+        {!deliveryEnabled ? "Prepare email" : pending ? "Sending…" : "Send Message"}
       </button>
+      {draft && <div role="status"><p>Send from your email app to finish. If it didn’t open, copy this message to curious@lisagalea.com.</p>
+        <textarea readOnly aria-label="Your email draft" rows={6} value={draft} className="field mt-3" onFocus={e=>e.currentTarget.select()} /></div>}
     </form>
   );
 }

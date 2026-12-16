@@ -32,7 +32,7 @@ export default function Blog() {
   return (
     <>
       <Nav />
-      <main className="overflow-hidden bg-brand-paper">
+      <main id="main-content" tabIndex={-1} className="overflow-hidden bg-brand-paper">
         {/* ── HERO ──────────────────────────────────────────────────────────── */}
         <section className="relative min-h-[60vh] flex items-end overflow-hidden pt-20 border-b-2 border-brand-black">
           <div className="architectural-grid" />
@@ -162,11 +162,10 @@ export default function Blog() {
               Stay Curious
             </p>
             <h2 className="font-heading text-3xl sm:text-4xl text-canvas mb-6 leading-tight">
-              Want These Ideas in Your Inbox?
+              What would you try with your team?
             </h2>
             <p className="font-body text-post-mobile text-canvas/70 leading-relaxed mb-10">
-              No weekly newsletters, no hustle content. Just ideas worth thinking
-              about, when they\u2019re ready.
+              Tell Lisa which idea caught your attention and where you’d like to put it to work.
             </p>
             <Link href="/contact" className="btn btn-ghost">
               Start a Conversation

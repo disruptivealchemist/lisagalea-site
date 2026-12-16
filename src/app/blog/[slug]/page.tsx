@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.excerpt,
       images: [{ url: post.image, alt: post.imageAlt }],
       type: "article",
+      url: `/blog/${post.slug}`,
       publishedTime: post.date,
     },
   };
@@ -53,7 +54,13 @@ export default async function BlogPost({ params }: Props) {
   return (
     <>
       <Nav />
-      <main className="overflow-hidden bg-brand-paper">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title,
+        description: post.excerpt, datePublished: post.date, image: new URL(post.image, "https://lisagalea.com").href,
+        mainEntityOfPage: `https://lisagalea.com/blog/${post.slug}`,
+        author: { "@type": "Person", name: "Lisa Galea", url: "https://lisagalea.com/about" }
+      }).replace(/</g, "\\u003c") }} />
+      <main id="main-content" tabIndex={-1} className="overflow-hidden bg-brand-paper">
         {/* ── HERO ──────────────────────────────────────────────────────────── */}
         <section className="relative min-h-[55vh] flex items-end overflow-hidden pt-20 border-b-2 border-brand-black">
           <div className="architectural-grid" />
@@ -73,10 +80,10 @@ export default async function BlogPost({ params }: Props) {
               href="/blog"
               className="font-ui text-xs tracking-ui uppercase text-gold/80 hover:text-gold transition-colors duration-200 mb-6 inline-flex items-center gap-2"
             >
-              <span aria-hidden="true">\u2190</span> Thought Garden
+              <span aria-hidden="true">←</span> Thought Garden
             </Link>
             <p className="bauhaus-kicker mt-4 mb-3 text-ink/55">
-              {post.category} &middot; {formatDate(post.date)}
+              By Lisa Galea &middot; {post.category} &middot; {formatDate(post.date)}
             </p>
             <h1 className="font-heading text-[2rem] uppercase tracking-[-0.05em] leading-[0.9] text-brand-black max-w-3xl sm:text-[2.8rem] lg:text-[3.5rem]">
               {post.title}
@@ -111,7 +118,7 @@ export default async function BlogPost({ params }: Props) {
                 href="/blog"
                 className="font-ui text-xs tracking-ui uppercase text-ink/60 hover:text-gold transition-colors duration-200"
               >
-                \u2190 All Posts
+                ← All Posts
               </Link>
               <Link href="/contact" className="btn btn-filled">
                 Work With Lisa

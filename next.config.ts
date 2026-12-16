@@ -23,7 +23,7 @@ const securityHeaders = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value: "camera=(), microphone=(self), geolocation=(), browsing-topics=()",
   },
   {
     key: "Content-Security-Policy",
@@ -33,10 +33,10 @@ const securityHeaders = [
       process.env.NODE_ENV === "development"
         ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
         : "script-src 'self' 'unsafe-inline'",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.typekit.net https://p.typekit.net",
       "font-src 'self' https://fonts.gstatic.com https://use.typekit.net",
       "img-src 'self' data: blob: https:",
-      "connect-src 'self' https://openrouter.ai https://*.supabase.co",
+      "connect-src 'self' https://use.typekit.net https://p.typekit.net",
       "frame-ancestors 'none'",
     ].join("; "),
   },
@@ -45,6 +45,9 @@ const securityHeaders = [
 // WordPress → Next.js 301 redirects
 // Preserves link equity and prevents 404s for indexed URLs
 const wordpressRedirects = [
+  { source: "/privacy-policy", destination: "/privacy", permanent: true },
+  { source: "/terms-conditions", destination: "/terms", permanent: true },
+  { source: "/blog/chris-do-goal-setting", destination: "/blog/goal-setting-chris-do", permanent: true },
   // Main pages
   {
     source: "/lisa-galea-consulting-creative-leadership-with-human-centred-ai/",
@@ -160,12 +163,12 @@ const wordpressRedirects = [
   },
   {
     source: "/secret-to-winning-at-life-workbook-thefutur-goals/",
-    destination: "/blog/chris-do-goal-setting",
+    destination: "/blog/goal-setting-chris-do",
     permanent: true,
   },
   {
     source: "/secret-to-winning-at-life-workbook-thefutur-goals",
-    destination: "/blog/chris-do-goal-setting",
+    destination: "/blog/goal-setting-chris-do",
     permanent: true,
   },
   {
@@ -205,7 +208,11 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
-    return wordpressRedirects;
+    return [
+      { source: "/:path*", has: [{ type: "host" as const, value: "www[.]lisagalea[.]com" }],
+        destination: "https://lisagalea.com/:path*", permanent: true },
+      ...wordpressRedirects,
+    ];
   },
 };
 

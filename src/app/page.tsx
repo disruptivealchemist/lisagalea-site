@@ -5,6 +5,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ZiggyOpenButton } from "@/components/ZiggyOpenButton";
 import { getHomeContent } from "@/lib/cms/adapter";
+import { posts } from "@/lib/data/posts";
 
 const content = getHomeContent();
 
@@ -14,162 +15,63 @@ const testimonialPortraits: Record<string, string> = {
 };
 
 export const metadata: Metadata = {
-  title: content.meta.title,
+  title: { absolute: content.meta.title },
   description: content.meta.description,
   alternates: { canonical: content.meta.canonical },
 };
 
 export default function Home() {
-  const { hero, certificationBadges, socialProof, ziggyZap, chooseAdventure, authority, finalCta } = content;
+  const { hero, socialProof, ziggyZap, chooseAdventure, authority, finalCta } = content;
   return (
     <>
       <Nav />
 
-      <main className="overflow-hidden bg-brand-paper pt-28">
+      <main id="main-content" tabIndex={-1} className="overflow-hidden bg-brand-paper pt-[86px]">
 
         {/* ── HERO ─────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden px-6 pb-14 pt-10 sm:px-10 sm:pb-18 sm:pt-16">
-          <div className="absolute inset-0 -z-10">
-            <Image
-              src="/images/hero-home.jpg"
-              alt=""
-              fill
-              priority
-              className="object-cover"
-              sizes="100vw"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage:
-                  "linear-gradient(240deg,#71a2c0 0%,rgba(39,38,38,0.34) 31%,rgba(239,198,51,0.65) 100%)",
-              }}
-            />
-          </div>
-          <div className="mx-auto max-w-7xl">
-            <div className="max-w-5xl">
-              <p className="bauhaus-kicker text-gold">{hero.kicker}</p>
-              <h1 className="mt-6 font-display text-[48px] leading-[1.2] tracking-[-0.02em] text-brand-black sm:text-[56px] lg:text-[64px]">
-                {hero.heading}
-              </h1>
-              <h2 className="mt-6 font-heading text-xl leading-[1.3] tracking-[-0.03em] text-brand-black sm:text-2xl">
-                {hero.subheadline}
-              </h2>
-              {hero.body.map((para, i) => (
-                <p key={i} className="mt-4 max-w-3xl font-body text-base leading-relaxed text-ink/75 sm:text-lg">
-                  {para}
-                </p>
-              ))}
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link href={hero.primaryCta.href} className="btn btn-filled">
-                  {hero.primaryCta.label}
-                </Link>
-                <Link href={hero.secondaryCta.href} className="btn">
-                  {hero.secondaryCta.label}
-                </Link>
-              </div>
+        <section className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-10 md:grid-cols-[1.28fr_1fr] lg:gap-14 lg:px-10 lg:py-16">
+          <div>
+            <p className="bauhaus-kicker text-gold">{hero.kicker}</p>
+            <h1 className="my-6 font-display text-[clamp(2.65rem,5.9vw,5.6rem)] leading-[0.99] tracking-[-0.04em] text-brand-black">
+              {hero.heading.split(". ").map(line => <span className="block" key={line}>{line.endsWith(".") ? line : line+"."}</span>)}
+            </h1>
+            <h2 className="max-w-lg font-heading text-xl leading-tight text-brand-black sm:text-2xl">{hero.subheadline}</h2>
+            {hero.body.map((para, i) => (
+              <p key={i} className="mt-4 max-w-xl pr-8 font-body text-base leading-relaxed text-ink/80 sm:pr-0 sm:text-lg">{para}</p>
+            ))}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <ZiggyOpenButton label="Ask ZiggyZap" />
+              <Link href={hero.primaryCta.href} className="font-ui text-sm font-bold underline underline-offset-4">{hero.primaryCta.label} →</Link>
             </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-lg">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-3 rounded-full bg-gold" />
+            <Image src="/images/lisa-galea-about-colour.jpg" alt="Lisa Galea in the garden" width={550} height={550}
+              priority sizes="(min-width: 768px) 40vw, 90vw" className="relative aspect-square w-full rounded-full object-cover" />
+            <Link href={hero.secondaryCta.href} className="btn bottom-3 left-0" style={{position:"absolute"}}>{hero.secondaryCta.label} ↗</Link>
           </div>
         </section>
 
-        {/* ── CERTIFICATIONS ───────────────────────────────────────────────── */}
-        <section className="border-y border-brand-black/10 bg-brand-paper py-12">
+        <section className="border-y border-brand-black/10 bg-brand-paper py-14" aria-labelledby="thought-garden">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <ul className="grid grid-cols-2 gap-8 md:grid-cols-3 xl:grid-cols-5" role="list">
-              {certificationBadges.map(({ src, label }) => (
-                <li key={label} className="text-center">
-                  <div className="relative mx-auto h-24 w-24 overflow-hidden rounded-full bg-grey-light sm:h-28 sm:w-28">
-                    <Image src={src} alt={label} fill className="object-cover" sizes="112px" />
-                  </div>
-                  <p className="mt-4 font-ui text-[10px] uppercase tracking-[0.2em] text-ink/65">{label}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ── SOCIAL PROOF ─────────────────────────────────────────────────── */}
-        <section id="testimonials" className="bg-canvas py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <p className="bauhaus-kicker text-ink/55 mb-12">{socialProof.heading}</p>
-
-            {/* Stats grid */}
-            <div className="grid grid-cols-2 gap-10 lg:grid-cols-4 mb-16">
-              {socialProof.stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="bauhaus-number text-brand-black">{stat.number}</p>
-                  <p className="font-ui text-[11px] uppercase tracking-[0.22em] text-ink/60 mt-2">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Testimonials */}
-            <div className="grid gap-6 md:grid-cols-2">
-              {socialProof.testimonials.map((testimonial) => (
-                <blockquote
-                  key={testimonial.name}
-                  className="rounded-[28px] bg-brand-paper p-8 sm:p-10"
-                >
-                  <p className="text-gold text-lg tracking-widest mb-4">
-                    {'★'.repeat(testimonial.stars)}
-                  </p>
-                  <p className="bauhaus-kicker text-gold mb-3">{testimonial.title}</p>
-                  <p className="font-body text-base text-ink/80 leading-relaxed mb-6">
-                    &quot;{testimonial.quote}&quot;
-                  </p>
-                  <footer className="flex items-center gap-4">
-                    {testimonialPortraits[testimonial.name] && (
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-grey-light">
-                        <Image
-                          src={testimonialPortraits[testimonial.name]}
-                          alt={`Portrait of ${testimonial.name}`}
-                          fill
-                          className="object-cover"
-                          sizes="56px"
-                        />
+            <h2 id="thought-garden" className="font-display text-4xl text-brand-black mb-8">From the Thought Garden</h2>
+            <div className="grid gap-8 md:grid-cols-3">
+              {["sai-learning", "rethinking-risk", "why-behaviour-is-changeable"].map((slug) => {
+                const post = posts.find((item) => item.slug === slug);
+                if (!post) return null;
+                return (
+                  <article key={post.slug}>
+                    <Link href={`/blog/${post.slug}`} className="group block">
+                      <div className="relative aspect-[16/9] overflow-hidden rounded-[20px]">
+                        <Image src={post.image} alt={post.imageAlt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
                       </div>
-                    )}
-                    <div>
-                      <p className="font-ui text-[11px] uppercase tracking-[0.22em] text-brand-black">
-                        {testimonial.name}
-                      </p>
-                      <p className="font-ui text-[10px] uppercase tracking-[0.18em] text-ink/50 mt-1">
-                        {testimonial.role}
-                      </p>
-                    </div>
-                  </footer>
-                </blockquote>
-              ))}
+                      <p className="bauhaus-kicker text-ink/75 mt-5">{post.category}</p>
+                      <h3 className="mt-3 font-heading text-xl leading-tight text-brand-black group-hover:underline">{post.title}</h3>
+                    </Link>
+                  </article>
+                );
+              })}
             </div>
-          </div>
-        </section>
-
-        {/* ── NIETZSCHE QUOTE BAND ─────────────────────────────────────────── */}
-        <section
-          className="relative overflow-hidden bg-brand-black py-24 sm:py-32"
-          style={{
-            backgroundImage: "url('/images/lisa-galea-hero-joy.jpg')",
-            backgroundAttachment: "fixed",
-            backgroundPosition: "center",
-            backgroundSize: "cover",
-            backgroundRepeat: "no-repeat",
-          }}
-        >
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundColor: "rgba(20,20,20,0.72)",
-            }}
-          />
-          <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-            <p className="font-display text-[2rem] leading-tight tracking-[-0.02em] text-brand-paper sm:text-[2.8rem]">
-              Enjoy life. It&rsquo;s not a dress rehearsal.
-            </p>
-            <p className="mt-6 font-ui text-[11px] uppercase tracking-[0.3em] text-gold">
-              Friedrich Nietzsche
-            </p>
           </div>
         </section>
 
@@ -216,10 +118,82 @@ export default function Home() {
 
             <div className="text-center pt-8">
               <ZiggyOpenButton />
-              <p className="mt-4 font-mono text-[9px] uppercase tracking-[0.22em] text-brand-paper/35">
+              <p className="mt-4 font-mono text-sm text-brand-paper/85">
                 {ziggyZap.note}
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* ── SOCIAL PROOF ─────────────────────────────────────────────────── */}
+        <section id="testimonials" className="bg-canvas py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+            <p className="bauhaus-kicker text-ink/55 mb-12">{socialProof.heading}</p>
+
+            {/* Testimonials */}
+            <div className="grid gap-6 md:grid-cols-2">
+              {socialProof.testimonials.map((testimonial) => (
+                <blockquote
+                  key={testimonial.name}
+                  className="rounded-[28px] bg-brand-paper p-8 sm:p-10"
+                >
+                  <p className="text-ink text-lg tracking-widest mb-4">
+                    {'★'.repeat(testimonial.stars)}
+                  </p>
+                  <p className="bauhaus-kicker text-gold mb-3">{testimonial.title}</p>
+                  <p className="font-body text-base text-ink/80 leading-relaxed mb-6">
+                    &quot;{testimonial.quote}&quot;
+                  </p>
+                  <footer className="flex items-center gap-4">
+                    {testimonialPortraits[testimonial.name] && (
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-grey-light">
+                        <Image
+                          src={testimonialPortraits[testimonial.name]}
+                          alt={`Portrait of ${testimonial.name}`}
+                          fill
+                          className="object-cover"
+                          sizes="56px"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <p className="font-ui text-[11px] uppercase tracking-[0.22em] text-brand-black">
+                        {testimonial.name}
+                      </p>
+                      <p className="font-ui text-[10px] uppercase tracking-[0.18em] text-ink/50 mt-1">
+                        {testimonial.role}
+                      </p>
+                    </div>
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── PLAY ─────────────────────────────────────────── */}
+        <section
+          className="relative overflow-hidden bg-brand-black py-24 sm:py-32"
+          style={{
+            backgroundImage: "url('/images/lisa-galea-hero-joy.jpg')",
+            backgroundPosition: "center",
+            backgroundSize: "cover",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundColor: "rgba(20,20,20,0.72)",
+            }}
+          />
+          <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+            <p className="font-display text-[2rem] leading-tight tracking-[-0.02em] text-brand-paper sm:text-[2.8rem]">
+              Enjoy life. It&rsquo;s not a dress rehearsal.
+            </p>
+            <p className="mt-6 font-ui text-[11px] uppercase tracking-[0.3em] text-gold">
+              The art and science of play
+            </p>
           </div>
         </section>
 
@@ -252,13 +226,7 @@ export default function Home() {
                   )}
                   <div className="p-6 sm:p-7">
                     <span className="text-3xl block mb-4">{service.icon}</span>
-                    <p className={`text-[12px] uppercase tracking-[0.2em] font-mono ${
-                      ['Consulting & Facilitation', 'Signature Programs', 'Live Events & Offsites Byron'].includes(
-                        service.tag
-                      )
-                        ? 'text-gold'
-                        : 'text-ink/55'
-                    }`}>
+                    <p className="text-[12px] uppercase tracking-[0.2em] font-mono text-ink/75">
                       {service.tag}
                     </p>
                     <h3 className="mt-4 font-heading text-[1.5rem] leading-[1.2] tracking-[-0.02em] text-brand-black whitespace-pre-line">
@@ -279,12 +247,12 @@ export default function Home() {
 
             <div className="mt-12 text-center">
               <a
-                href="https://inthepocketbyron.com/"
+                href="https://sanctuaryinthepocket.com.au/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-filled"
               >
-                Let&rsquo;s Imagine
+                Visit Sanctuary in the Pocket
               </a>
             </div>
           </div>
@@ -315,7 +283,7 @@ export default function Home() {
                 ))}
                 <div className="mt-8">
                   <p className="font-ui text-[11px] uppercase tracking-[0.22em] text-brand-black">
-                    Lisa Galea, MBSc.
+                    Lisa Galea
                   </p>
                   <p className="font-ui text-[10px] uppercase tracking-[0.18em] text-ink/50 mt-1">
                     Disruptive Alchemist aka Miss Messy

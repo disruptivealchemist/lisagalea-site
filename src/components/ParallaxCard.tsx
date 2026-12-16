@@ -11,7 +11,12 @@ export function ParallaxCard() {
     const el = ref.current;
     if (!el) return;
 
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handleScroll = () => {
+      if (motion.matches) {
+        setOffset(0);
+        return;
+      }
       const rect = el.getBoundingClientRect();
       const elementCenter = rect.top + rect.height / 2;
       const screenCenter = window.innerHeight / 2;
@@ -21,9 +26,13 @@ export function ParallaxCard() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    motion.addEventListener("change", handleScroll);
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      motion.removeEventListener("change", handleScroll);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
@@ -35,15 +44,15 @@ export function ParallaxCard() {
           fill
           sizes="(min-width: 640px) 380px, 100vw"
           className="object-cover"
-          style={{ transform: `translateY(${offset}px)` }}
+          style={{ transform: `translateY(${offset}px) scale(1.25)` }}
         />
       </div>
-      <p className="bauhaus-kicker text-ink/55">Looking to Escape</p>
+      <p className="bauhaus-kicker text-ink/80">Looking to Escape</p>
       <p className="mt-3 font-heading text-[1.5rem] uppercase leading-[0.95] tracking-[-0.04em] text-brand-black">
         Come Play in the Pocket
       </p>
       <p className="mt-3 font-body text-sm leading-relaxed text-ink/70">
-        Only 25 mins from Gold Coast Airport &amp; Ballina Airport
+        A place for team retreats in the Byron Hinterland, NSW.
       </p>
       <a
         href="https://sanctuaryinthepocket.com.au"

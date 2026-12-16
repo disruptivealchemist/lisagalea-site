@@ -18,7 +18,7 @@ export default function Services() {
   return (
     <>
       <Nav />
-      <main className="overflow-hidden bg-brand-paper">
+      <main id="main-content" tabIndex={-1} className="overflow-hidden bg-brand-paper">
         {/* ── HERO ──────────────────────────────────────────────────────────── */}
         <section className="relative min-h-[70vh] flex items-end overflow-hidden pt-20 border-b-2 border-brand-black">
           <div className="architectural-grid" />
@@ -74,12 +74,6 @@ export default function Services() {
             <p className="font-body text-post-mobile sm:text-post-desktop text-ink/70 leading-relaxed">
               {madeForMakers.body}
             </p>
-            <blockquote className="mt-8 text-left max-w-xl mx-auto bauhaus-panel p-6">
-              <p className="font-display text-xl text-ink italic leading-snug">
-                &ldquo;{madeForMakers.quote}&rdquo;
-              </p>
-              <p className="font-ui text-xs tracking-ui uppercase text-gold mt-3">★★★★★</p>
-            </blockquote>
           </div>
         </section>
 
@@ -89,7 +83,8 @@ export default function Services() {
             {offerings.map((o, i) => (
               <article
                 key={o.id}
-                className={`grid gap-12 sm:grid-cols-2 sm:items-center ${i % 2 !== 0 ? "sm:[&>*:first-child]:order-last" : ""}`}
+                id={o.id}
+                className={`scroll-mt-32 grid gap-12 sm:grid-cols-2 sm:items-center ${i % 2 !== 0 ? "sm:[&>*:first-child]:order-last" : ""}`}
               >
                 <div className="bauhaus-panel p-4">
                   <div className="relative aspect-[4/3] overflow-hidden border-2 border-brand-black">
@@ -111,7 +106,7 @@ export default function Services() {
                   <p className="font-body text-post-mobile text-ink/70 leading-relaxed mb-6">{o.body}</p>
 
                   <div className="mb-6">
-                    <p className="font-ui text-xs tracking-ui uppercase text-ink/40 mb-3">Outcomes</p>
+                    <p className="font-ui text-xs tracking-ui uppercase text-ink/40 mb-3">What we can practise</p>
                     <ul className="space-y-2" role="list">
                       {o.outcomes.map((outcome) => (
                         <li key={outcome} className="flex items-start gap-3">
@@ -148,7 +143,6 @@ export default function Services() {
             <div className="grid gap-8 sm:grid-cols-2">
               {testimonials.map((t) => (
                 <blockquote key={t.name} className="bauhaus-panel-dark p-8">
-                  <p className="font-ui text-xs tracking-ui uppercase text-gold mb-5">★★★★★</p>
                   <p className="font-body text-post-mobile text-canvas/80 leading-relaxed mb-6 italic">
                     &ldquo;{t.quote}&rdquo;
                   </p>

@@ -18,7 +18,7 @@ export default function Contact() {
   return (
     <>
       <Nav />
-      <main className="overflow-hidden bg-brand-paper">
+      <main id="main-content" tabIndex={-1} className="overflow-hidden bg-brand-paper">
         {/* ── HERO ──────────────────────────────────────────────────────────── */}
         <section className="relative pt-32 pb-20 overflow-hidden border-b-2 border-brand-black">
           <div className="architectural-grid" />
@@ -37,13 +37,13 @@ export default function Contact() {
 
         {/* ── FORM + SIDEBAR ────────────────────────────────────────────────── */}
         <section className="bg-canvas py-24">
-          <div className="max-w-6xl mx-auto px-6 grid gap-16 sm:grid-cols-[1fr_auto] lg:grid-cols-[1fr_380px]">
+          <div className="max-w-6xl mx-auto px-6 grid gap-16 lg:grid-cols-[minmax(0,1fr)_380px]">
 
             {/* Form */}
             <div className="bauhaus-panel p-8 sm:p-10">
               <h2 className="font-heading text-2xl text-ink mb-2">{form.heading}</h2>
               <p className="font-body text-sm text-ink/60 mb-10">{form.description}</p>
-              <ContactForm />
+              <ContactForm deliveryEnabled={process.env.MAIL_DOMAIN_VERIFIED === "true"} />
             </div>
 
             {/* Sidebar */}

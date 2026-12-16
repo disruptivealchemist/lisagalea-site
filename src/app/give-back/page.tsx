@@ -15,7 +15,7 @@ export default function GiveBack() {
   return (
     <>
       <Nav />
-      <main className="overflow-hidden bg-brand-paper">
+      <main id="main-content" tabIndex={-1} className="overflow-hidden bg-brand-paper">
         {/* ── HERO ──────────────────────────────────────────────────────────── */}
         <section className="relative min-h-[60vh] flex items-end overflow-hidden pt-20 border-b-2 border-brand-black">
           <div className="architectural-grid" />
@@ -66,37 +66,11 @@ export default function GiveBack() {
                 grow and thrive as a species.
               </p>
               <p>
-                I believe together, we can build a better world by harnessing the power of
+                I believe that together we can build a better world by harnessing the power of
                 creative change. So join me on this mission, and let&apos;s make ripples that
                 turn into waves of positive impact, one act of kindness at a time.
               </p>
             </div>
-          </div>
-        </section>
-
-        {/* ── BREN\xc9 BROWN QUOTE ───────────────────────────────────────────────── */}
-        <section className="bg-gold py-16">
-          <div className="max-w-4xl mx-auto px-6">
-            <blockquote>
-              <p className="font-display text-2xl sm:text-3xl text-ink leading-snug italic">
-                &ldquo;Integrity is choosing courage over comfort. It&apos;s choosing what is
-                right over what is fun, fast, or easy. It&apos;s choosing to practice your
-                values rather than simply professing them.&rdquo;
-              </p>
-              <footer className="mt-8">
-                <p className="font-heading text-base text-ink">&mdash; Bren&eacute; Brown</p>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {["Integrity", "Values", "Taking a Stand", "Inspirational"].map((tag) => (
-                    <span
-                      key={tag}
-                      className="bauhaus-kicker bg-brand-paper text-ink/60"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </footer>
-            </blockquote>
           </div>
         </section>
 
@@ -111,7 +85,7 @@ export default function GiveBack() {
                 Papua New Guinea Australia Alumni Association
               </h2>
               <p className="font-ui text-xs tracking-ui uppercase text-ink/40 mb-8">
-                Australian Womens Alumni Mentoring Initiative &mdash; 2020&ndash;2023
+                Women Alumni Mentoring Initiative
               </p>
 
               <h3 className="font-heading text-lg text-ink mb-4">
@@ -126,8 +100,7 @@ export default function GiveBack() {
                   in business and life.
                 </p>
                 <p>
-                  It has been one of the most rewarding things in my life, and as I continue
-                  my serve, I receive so much more back than I feel I ever give.
+                  It’s been one of the most rewarding things in my life. I’ve received so much more than I feel I’ve given.
                 </p>
               </div>
 
@@ -135,8 +108,6 @@ export default function GiveBack() {
                 <p className="font-ui text-xs tracking-ui uppercase text-ink/40">Learn More</p>
                 {[
                   { label: "pngaaa.org", href: "https://www.pngaaa.org/" },
-                  { label: "Get Involved", href: "https://www.pngaaa.org/get-involved/" },
-                  { label: "News & Updates", href: "https://www.pngaaa.org/news/" },
                 ].map((link) => (
                   <a
                     key={link.href}

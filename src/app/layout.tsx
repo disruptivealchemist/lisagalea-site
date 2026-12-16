@@ -16,14 +16,14 @@ export const metadata: Metadata = {
     template: "%s | Lisa Galea",
   },
   description:
-    "leadership consultant, facilitator, and AI strategist. " +
+    "Creative leadership consultant, facilitator, and AI strategist. " +
     "More brains. Less bollocks. All heart.",
   openGraph: {
     type: "website",
     locale: "en_AU",
     url: siteUrl,
     siteName: "Lisa Galea",
-    title: "Lisa Galea | Ai Transformation Design, Leadership & Human-Centred AI",
+    title: "Lisa Galea | Leadership & Human-Centred AI",
     description:
       "Creative leadership consultant, facilitator, and AI strategist. " +
       "More brains. Less bollocks. All heart.",
@@ -74,25 +74,6 @@ const personJsonLd = {
     "Keynote Speaking",
     "Organisational Culture",
   ],
-  hasCredential: [
-    {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "certificate",
-      name: "Ogilvy Certified",
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "certificate",
-      name: "Brené Brown Dare to Lead Facilitator",
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: "certificate",
-      name: "Cannes Lions Certified",
-    },
-  ],
-  // Add your social profiles here once confirmed:
-  // sameAs: ["https://www.linkedin.com/in/lisagalea", "https://..."],
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -132,12 +113,13 @@ export default function RootLayout({
         )}
       </head>
       <body className="min-h-screen flex flex-col antialiased">
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         <div className="noise-overlay" aria-hidden="true" />
         {children}
 
         {/* ZiggyZap — AI Concierge widget (renders on every page) */}
         <ErrorBoundary>
-          <ZiggyZap />
+          <ZiggyZap deliveryEnabled={process.env.MAIL_DOMAIN_VERIFIED === "true"} />
         </ErrorBoundary>
 
         {/* JSON-LD structured data */}
